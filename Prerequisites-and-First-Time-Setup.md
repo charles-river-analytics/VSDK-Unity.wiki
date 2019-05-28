@@ -14,16 +14,21 @@ We will now cover the steps needed to setup a basic scene with VSDK.
     - Download the latest VSDK release package from: https://github.com/charles-river-analytics/VSDK
     - Double-click the VSDK.assetpackage file to import it
 5. At this point, your project organization should look like the following:
-*TODO: Image*
+
+[[/images/setup/setup_proj_view.png|Project View]]
+
 6. Create a new scene in Unity by click File > New Scene.
 7. Delete the ‘main camera’ object from the hierarchy by clicking on it and pressing the ‘delete’ key.
 8. In the assets view, navigate to the Assets/VIRTUOSO/Prefabs folder and drag the [VRTK_SDKManager] and [VRTK_Scripts] objects into the scene
     - [VRTK_SDKManager] loads and unloads XR systems and ensures that only properly configured XR setups are used
     - [VRTK_Scripts] provides script aliases that can attach behaviors to the controllers of the currently active devices 
 9. Expand [VRTK_Scripts] and then click on [VRTK_SDKManager] and drag the LeftControllerScriptAlias and RightControllerScriptsAlias objects into the left/right script alias fields on the SDK manager (see figure below).
-*TODO image*
+
+[[/images/setup/setup_script_alias.png|Script Aliases]]
+
 10. Below the Script Aliases section is a listing of available SDKS (see below). If there is an issue with a specific SDK or the SDK is not installed, it will be grayed out. An example setup using SteamVR is shown below:
-*TODO image*
+
+[[/images/setup/setup_sdk_manager.png|SDK Manager]]
 
 _SteamVR and Oculus each have some additional steps to complete setup._
 
@@ -31,6 +36,9 @@ _SteamVR and Oculus each have some additional steps to complete setup._
 If you are using SteamVR 2.0 or higher (the default version on the Unity asset store), you will need to complete a few additional steps due to changes in SteamVR’s input system. Note that during setup, you may see errors
 1. Copy all of the files in Assets/VIRTUOSO/Config to the root folder of your project (i.e., the folder containing the Assets folder)
 2. In the Unity editor, go to the Window > SteamVR Input menu. If the json files were placed correctly, the window should contain an input set called ‘naturalistic’ (see below). If so, click **'save and generate'** to finish the SteamVR setup.
+
+[[/images/setup/setup_action_set.png|SteamVR Action Sets]]
+
 3. Expand the VRTK_SDKManager Tree down to the SteamVR object. Delete the children objects (if Unity shows an error about deleting objects from prefabs, right click on the SDK Manager and select ‘unpack prefab’). Then, drag the [SteamVR] and [CameraRig] prefabs from the SteamVR/Prefabs folder onto the SteamVR object in the tree to child them.
  
 ## Oculus
