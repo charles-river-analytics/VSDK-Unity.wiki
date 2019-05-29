@@ -12,13 +12,13 @@ This section will include high-level details on VSDKs features, supported device
 
 VSDK includes several project-oriented tutorials to help you get started.
 
-[Project Setup](/Prerequisites-and-First-Time-Setup.md): Covers how to set up a project and Unity scenes for VSDK.
+[Project Setup](Prerequisites-and-First-Time-Setup): Covers how to set up a project and Unity scenes for VSDK.
 
-[Chapter 1: Space Station Simulator](/Space-Station-Tutorial.md): Learn the basics of how to use Interactable Objects, Interaction Areas, and more while repairing a space station.
+[Chapter 1: Space Station Simulator](Space-Station-Tutorial): Learn the basics of how to use Interactable Objects, Interaction Areas, and more while repairing a space station.
 
-- [Bonus Section: Hand Interactions](/Hand-Interaction-Tutorial.md): Upgrade the Space Station Simulator by enabling players to grab and manipulate objects using their hands via Leap Motion.
+- [Bonus Section: Hand Interactions](Hand-Interaction-Tutorial): Upgrade the Space Station Simulator by enabling players to grab and manipulate objects using their hands via Leap Motion.
 
-[Chapter 2: Alchemy Simulator](/Home.md): Dive deeper into creating custom VSDK objects while building an Alchemy Simulation game.
+[Chapter 2: Alchemy Simulator](Home.md): Dive deeper into creating custom VSDK objects while building an Alchemy Simulation game.
 
 ## Roadmap
 
