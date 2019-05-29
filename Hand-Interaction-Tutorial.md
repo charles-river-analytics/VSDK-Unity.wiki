@@ -1,6 +1,6 @@
 # Gestures and Hand-based Interactions
 
-This section assumes you have finished [Chapter 1](Space-Station-Tutorial.md).
+This section assumes you have finished [Chapter 1](Space-Station-Tutorial).
 
 This section is more advanced, but introduces hand-based interactions to show off the power of VSDK. Interacting with virtual environments using your own hands is incredibly immersive. By using hand tracking technology, we can put the user’s own hands directly into VR. For this section, we will be using the Leap Motion hand tracking system as it is widely available and delivers high-quality results for the relatively inexpensive cost.
 
