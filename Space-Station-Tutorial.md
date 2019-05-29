@@ -183,4 +183,4 @@ At this point, you’ve made a few simple interactions that you should be able t
 Here are some ideas & challenges if you want to explore the Space Station Repair Trainer a bit more:
 - Currently, you do not actually need to have the welder turned on to weld the panel into place. Try using a Unity Event Reaction to enable/disable the Channel Interaction Area so you can only weld while the welder is on.
 - Our CO2 Filter can still be placed even after the steel plate has been secured on the CO2 Scrubber Box. Find a way to prevent this from happening using Reactions.
-- If you have a Leap Motion hand tracker, try adding [Hand-based Interactions](/Hand-Interaction-Tutorial.md)
+- If you have a Leap Motion hand tracker, try adding [Hand-based Interactions](Hand-Interaction-Tutorial)
