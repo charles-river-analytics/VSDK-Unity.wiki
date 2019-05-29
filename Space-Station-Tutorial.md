@@ -173,4 +173,14 @@ Go ahead and try it out; pick up the welder and move it through each of the inte
 _Once you’re comfortable with the setup of the weld points, you can hide the spheres by unchecking the mesh renderer on each one._ 
 At this point, you’ve made a few simple interactions that you should be able to use for your own prototyping needs!
 
+## Best Practices
+- Whenever possible, separate the 3D model of an object from the code controlling it; what we typically do is create an empty object that controls object/interaction area logic with children for the 3D model and collider so that it is easy to switch out models
+- In the Interaction Areas, Reactors, and Reactions section, we manually positioned a transform for snapping. If you are building your 3D models yourself, you can create an empty transform in your model at the exact point you want to snap to ahead of time which will make the positioning more accurate. 
+- Placing transform points and interaction areas in general can be tricky; we highly recommend using the Unity physics debugger menu to help; click on Window > Analysis > Physics Debugger, and check the ‘Collision Geometry’ box to have Unity render colliders in the scene view which makes them much easier to place accurately. This enables a visualization that is much more robust than the standard collider visualizations.
 
+## Next Steps
+
+Here are some ideas & challenges if you want to explore the Space Station Repair Trainer a bit more:
+- Currently, you do not actually need to have the welder turned on to weld the panel into place. Try using a Unity Event Reaction to enable/disable the Channel Interaction Area so you can only weld while the welder is on.
+- Our CO2 Filter can still be placed even after the steel plate has been secured on the CO2 Scrubber Box. Find a way to prevent this from happening using Reactions.
+- If you have a Leap Motion hand tracker, try adding [Hand-based Interactions](/Hand-Interaction-Tutorial.md)
