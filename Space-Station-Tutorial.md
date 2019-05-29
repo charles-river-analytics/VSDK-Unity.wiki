@@ -7,7 +7,7 @@ simple virtual environment without code using the Reaction System.
 
 ## Setup
 
-Create a new Unity project named 'Space Station Simulator' and set up a new scene as described in [First-Time Setup](/Prerequisites-and-First-Time-Setup.md)
+Create a new Unity project named 'Space Station Simulator' and set up a new scene as described in [First-Time Setup](Prerequisites-and-First-Time-Setup)
 
 ## Interactable Objects
 
