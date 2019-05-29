@@ -8,7 +8,14 @@ Additionally, note that Leap Motion is only available on Desktop systems at this
 
 We need to make one change to the code in the Leap Motion files; open Assets/Leap Motion/Core/Scripts/Hand/RigidFingers.cs and change line 22 from 
 
+```C#
+if (bones[i] != null) {
+```
 to
+
+```C#
+if (bones[i] != null && bones[i].GetComponent <Rigidbody>() != null) {
+```
 
 Without this code fix, the program will still work in the Unity Editor but not as a stand-alone application. 
 _This fix is necessary because, when we set up the Leap Motion hands to work with VSDK, we removed the rigidbodies originally on the finger bones._
