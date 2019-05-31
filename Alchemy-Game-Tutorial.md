@@ -250,7 +250,7 @@ Next, we will build an ingredient object:
 2. Reset the transform to 0,0,0
 3. Navigate to the tutorial prefabs: Assets/Tutorial Assets/Prefabs/Alchemy and select either the Antler or Onion prefab and add it as a child of the new ingredient object
 4. Add a Box Collider to the Empty GameObject you created, and scale it to fit the mesh. This will look like the below:
-![Onion with a box collider](/images/alchemy/onion_box_collider.png)
+[[/images/alchemy/onion_box_collider.png|Onion Box Collider]]
 5. Add a Rigidbody component and ensure Use Gravity is **checked ** (we’re no longer in space, and players need to be able to throw ingredients!)
 6. Add a VRTK_InteractableObject component and **check ** ‘Is Grabbable’. For this example, leave the “Hold Button to Grab” option enabled. This will produce a more natural grab and drop mechanic.
 7. Add the Ingredient script and pick a name and color for the ingredient
@@ -264,7 +264,7 @@ Next, let’s create a label for our ingredients, so users can tell what the nam
 
 _You may see errors from TextMeshPro during this process while in the prefab view; this is normal._
 
-![Our text settings](/images/alchemy/text_settings.PNG)
+[[/images/alchemy/text_settings.PNG|Our Text Settings]]
 
 Finally, create a prefab of the Ingredient:
 1. Save this new Interactable Onion (or Antler) as a prefab within your Assets by dragging it from the hierarchy to the Assets folder
@@ -291,7 +291,7 @@ Next, let us create Respawner objects in the scene and change their item to spaw
 
 This is the beginnings of your ingredient toolbench! 
 
-![Our ingredient bench](/images/alchemy/sample_ingredient_bench.png)
+[[/images/alchemy/sample_ingredient_bench.png|Sample ingredient bench]]
 
 Next, we are going to create a script that acts as a custom reactor and controls the color of the eventual potion we are creating that will be located in a cauldron. The driving logic is simple; any time an interactable object enters the interaction area, if it is an ingredient then the object will interpolate between the current color of the liquid and the color of the Ingredient and assign the new value to the Cauldron’s mesh. 
 
@@ -428,14 +428,14 @@ Now we can set up the Cauldron object:
 1. Find the Cauldron object in your scene
 2. Add the Cauldron Manager script (which will automatically add an Interaction Area and a Box Collider) to the Cauldron
 3. Scale the box collider to roughly fill the Cauldron (we are using the box collider because it is the only collider with a flat surface, even if it doesn’t fit the Cauldron well). This should look like the following when complete
-![Cauldron box collider](/images/alchemy/cauldron_box_collider.png)
+[[/images/alchemy/cauldron_box_collider.png|Cauldron Box Collider]]
 4. Mark the box collider as a trigger
 
 At this point, you should be able to toss your ingredients into the Cauldron. The Cauldron’s brew will change color based on the color of the ingredient. 
 
 This has been quite the section! After all that work, we have something that is almost a game! Go ahead and try it out. In the next section, we are going to introduce a few more elements that will turn this sandbox experience into a game, including a scoring system.
 
-![The potion changes color when ingredients are added](/images/alchemy/cauldron_potion_color_change.png)
+[[/images/alchemy/cauldron_potion_color_change.png|The color of the potion changes based on the ingredients]]
 
 ## Bottling Potions
 
@@ -458,7 +458,7 @@ Next, we will build a particle effect using Unity’s particle system to represe
 12. In order to stop the particles from popping out at the end of the flow, enable the Color over Lifetime tab by ticking the box and open the gradient within; click the top right hand marker and set the Alpha value to 0—this will smoothly transition the particles from fully visible when they leave the bottle to completely invisible at the bottom of the flow
 
 Your finished particle effect should look like this:
-![The particle effect on the potion bottle](/images/alchemy/potion_bottle_particle_effect.png)
+[[/images/alchemy/potion_bottle_particle_effect.png|Potion particles]]
  
 Just a few more steps to finish setup for the particle system and potion bottle:
 13. **Uncheck ** the box labeled ‘play on awake’ so we can control through scripts when the particle system starts and stops
