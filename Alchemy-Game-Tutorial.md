@@ -264,7 +264,7 @@ Next, let’s create a label for our ingredients, so users can tell what the nam
 
 _You may see errors from TextMeshPro during this process while in the prefab view; this is normal._
 
-![Our text settings](/images/alchemy/text_settings.png)
+![Our text settings](/images/alchemy/text_settings.PNG)
 
 Finally, create a prefab of the Ingredient:
 1. Save this new Interactable Onion (or Antler) as a prefab within your Assets by dragging it from the hierarchy to the Assets folder
