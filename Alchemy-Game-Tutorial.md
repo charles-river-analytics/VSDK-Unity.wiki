@@ -252,6 +252,7 @@ Next, we will build an ingredient object:
 4. Add a Box Collider to the Empty GameObject you created, and scale it to fit the mesh. This will look like the below:
 
 [[/images/alchemy/onion_box_collider.png|Onion Box Collider]]
+
 5. Add a Rigidbody component and ensure Use Gravity is **checked ** (we’re no longer in space, and players need to be able to throw ingredients!)
 6. Add a VRTK_InteractableObject component and **check ** ‘Is Grabbable’. For this example, leave the “Hold Button to Grab” option enabled. This will produce a more natural grab and drop mechanic.
 7. Add the Ingredient script and pick a name and color for the ingredient
@@ -431,6 +432,7 @@ Now we can set up the Cauldron object:
 3. Scale the box collider to roughly fill the Cauldron (we are using the box collider because it is the only collider with a flat surface, even if it doesn’t fit the Cauldron well). This should look like the following when complete:
 
 [[/images/alchemy/cauldron_box_collider.png|Cauldron Box Collider]]
+
 4. Mark the box collider as a trigger
 
 At this point, you should be able to toss your ingredients into the Cauldron. The Cauldron’s brew will change color based on the color of the ingredient. 
