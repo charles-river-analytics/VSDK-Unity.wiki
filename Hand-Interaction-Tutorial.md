@@ -1,19 +1,12 @@
 # Gestures and Hand-based Interactions
 
-This section assumes you have finished [Chapter 1](/Space-Station-Tutorial.md).
+This section assumes you have finished [Chapter 1](Space-Station-Tutorial).
 
 This section is more advanced, but introduces hand-based interactions to show off the power of VSDK. Interacting with virtual environments using your own hands is incredibly immersive. By using hand tracking technology, we can put the user’s own hands directly into VR. For this section, we will be using the Leap Motion hand tracking system as it is widely available and delivers high-quality results for the relatively inexpensive cost.
 
 Additionally, note that Leap Motion is only available on Desktop systems at this time and will not be compatible with any standalone XR systems.
 
-We need to make one change to the code in the Leap Motion files; open Assets/Leap Motion/Core/Scripts/Hand/RigidFingers.cs and change line 22 from 
-
-to
-
-Without this code fix, the program will still work in the Unity Editor but not as a stand-alone application. 
-_This fix is necessary because, when we set up the Leap Motion hands to work with VSDK, we removed the rigidbodies originally on the finger bones._
-
-Next, we will set up the VSDK Leap Motion SDK. 
+First, we will set up the VSDK Leap Motion SDK. 
 - Find the SDK Setup object for the XR SDK you are using and in the ‘Hands’ drop down select Leap Motion.
 [[/images/hand_interactions_basic/hand_sdk_selection.png|Selection Leap Motion Hand SDK]]
 
