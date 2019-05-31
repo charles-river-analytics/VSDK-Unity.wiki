@@ -250,6 +250,7 @@ Next, we will build an ingredient object:
 2. Reset the transform to 0,0,0
 3. Navigate to the tutorial prefabs: Assets/Tutorial Assets/Prefabs/Alchemy and select either the Antler or Onion prefab and add it as a child of the new ingredient object
 4. Add a Box Collider to the Empty GameObject you created, and scale it to fit the mesh. This will look like the below:
+
 [[/images/alchemy/onion_box_collider.png|Onion Box Collider]]
 5. Add a Rigidbody component and ensure Use Gravity is **checked ** (we’re no longer in space, and players need to be able to throw ingredients!)
 6. Add a VRTK_InteractableObject component and **check ** ‘Is Grabbable’. For this example, leave the “Hold Button to Grab” option enabled. This will produce a more natural grab and drop mechanic.
@@ -427,7 +428,8 @@ cauldronInteractionArea.ObjectEnteredInteractionArea += OnObjectEntered;
 Now we can set up the Cauldron object:
 1. Find the Cauldron object in your scene
 2. Add the Cauldron Manager script (which will automatically add an Interaction Area and a Box Collider) to the Cauldron
-3. Scale the box collider to roughly fill the Cauldron (we are using the box collider because it is the only collider with a flat surface, even if it doesn’t fit the Cauldron well). This should look like the following when complete
+3. Scale the box collider to roughly fill the Cauldron (we are using the box collider because it is the only collider with a flat surface, even if it doesn’t fit the Cauldron well). This should look like the following when complete:
+
 [[/images/alchemy/cauldron_box_collider.png|Cauldron Box Collider]]
 4. Mark the box collider as a trigger
 
@@ -458,6 +460,7 @@ Next, we will build a particle effect using Unity’s particle system to represe
 12. In order to stop the particles from popping out at the end of the flow, enable the Color over Lifetime tab by ticking the box and open the gradient within; click the top right hand marker and set the Alpha value to 0—this will smoothly transition the particles from fully visible when they leave the bottle to completely invisible at the bottom of the flow
 
 Your finished particle effect should look like this:
+
 [[/images/alchemy/potion_bottle_particle_effect.png|Potion particles]]
  
 Just a few more steps to finish setup for the particle system and potion bottle:
