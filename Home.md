@@ -18,7 +18,7 @@ VSDK includes several project-oriented tutorials to help you get started.
 
 - [Bonus Section: Hand Interactions](Hand-Interaction-Tutorial): Upgrade the Space Station Simulator by enabling players to grab and manipulate objects using their hands via Leap Motion.
 
-[Chapter 2: Alchemy Simulator](Home.md): Dive deeper into creating custom VSDK objects while building an Alchemy Simulation game.
+[Chapter 2: Alchemy Simulator](Alchemy-Game-Tutorial): Dive deeper into creating custom VSDK objects while building an Alchemy Simulation game.
 
 ## Roadmap
 
