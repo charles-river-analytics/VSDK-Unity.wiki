@@ -437,7 +437,645 @@ This has been quite the section! After all that work, we have something that is 
 
 ![The potion changes color when ingredients are added](/images/alchemy/cauldron_potion_color_change.png)
 
+## Bottling Potions
 
+In this section, we will start by creating a custom Interactable Object for a Potion Bottle that can be filled using the Cauldron. We will also add a fun particle effect to simulate pouring the bottle out. 
 
+First, let us set up the prefab for the Potion Bottle:
+1. Create an Empty GameObject called Potion Bottle
+2. Find the Bottle prefab in the Tutorial Assets/Prefabs/Alchemy folder and drag it into the hierarchy as child of the Potion Bottle
+
+Next, we will build a particle effect using Unity’s particle system to represent a liquid flow:
+3. Rotate the Potion Bottle object by 180 degrees on either the X or Z axis to flip it over (this way we can tell what it will look like later)
+4. Right click on the root of the Potion Bottle and select Add Effect > Particle System
+5. Under the Shape tab of the particle system editor, change the cone arc to 5 and radius to 0.1 to reduce the particle spread
+6. Move the particle system so it aligns with the opening at the top of the bottle and rotate it -90 degrees in the X axis so it appears to be pouring out of the bottle
+7. Make the particles smaller so they appear more physical by clicking on the down arrow next to the Start Size parameter in the particle system and selecting ‘random between two constants’. Set one box to 0.1 and the other to 0.01
+8. Next, since the particles should appear to be falling out of the bottle, set the Gravity Modifier to 0.2 and the Simulation Space to World. This ensures that the particles fall naturally.
+9. The particles are flowing too fast; change the Start Speed parameter by clicking the down arrow to the right of the entry box and selecting ‘Random Between Two Constants’ and set the resulting boxes to 0.1 and 0.2 (this will start the particles off with a randomized speed so that they fall at slightly different rates and appear less uniform).
+10. At this point, the particles look like liquid dripping from the bottle but the number of particles don’t really seem like a flow. To fix this, let us increase the Rate over Time parameter in the Emission tab to 100
+11. The particle flow may now appear too long, so adjust the Start Lifetime variable to 0.75 to reduce how long the particles stay on screen (resulting in a shorter flow)
+12. In order to stop the particles from popping out at the end of the flow, enable the Color over Lifetime tab by ticking the box and open the gradient within; click the top right hand marker and set the Alpha value to 0—this will smoothly transition the particles from fully visible when they leave the bottle to completely invisible at the bottom of the flow
+
+Your finished particle effect should look like this:
+![The particle effect on the potion bottle](/images/alchemy/potion_bottle_particle_effect.png)
+ 
+Just a few more steps to finish setup for the particle system and potion bottle:
+13. **Uncheck ** the box labeled ‘play on awake’ so we can control through scripts when the particle system starts and stops
+14. Reset the orientation of the Potion Bottle so it is upright again
+15. Add a Text Mesh Pro Text object as a child of the bottle to act as a label for the contents (you can use the same settings as on the ingredients)
+16. Drag the bottle into the Asset window to create a new prefab
+17. Create a Respawner object for the Bottles and place it on one of the tables in the scene
+
+Next, we’ll create a `PotionBottleInteractableObject` script to control the behavior of the bottle. When the bottle is filled, we will update the color of the liquid plane and the particle system to reflect the new liquid. We will then use the existing events within the `VRTK_InteractableObject` to indicate what is happening with the Potion Bottle, according to the following table.
+
+| State                                               | Event                               |
+|-----------------------------------------------------|-------------------------------------|
+|    Bottle flipped upside down and has   liquid      |    InteractableObjectUsed           |
+|    Bottle flipped right side up and   has liquid    |    InteractableObjectUnUsed         |
+|    Bottle runs out of liquid while   upside down    |    InteractableObjectUseFinished    |
+
+We will then use UnityEventReactions to turn the particle systems on and off appropriately. Create a script called `PotionBottleInteractableObject.cs` with the following:
+
+```C#
+using UnityEngine;
+using VRTK;
+using TMPro;
+
+/// <summary>
+/// Controls the state of a Potion Bottle to simulate pouring and sends out
+/// Interactable Object events based on state.
+///     InteractableObjectUsed -> bottle tipped over and has liquid inside
+///     InteractableObjectUnUsed -> bottle righted with liquid inside
+///     InteractableObjectFinished -> all liquid is poured out
+/// Updated: May 2019
+/// </summary>
+public class PotionBottleInteractableObject : VRTK_InteractableObject
+{
+    #region Public Variables
+    [Tooltip("The maximum volume in relative units that this potion bottle can hold")]
+    public float maxVolume = 5.0f;
+    [Tooltip("How much volume is lost per second when the potion bottle is being poured")]
+    public float flowSpeed = 1.0f;
+    // name of the potion
+    public string potionName = "Unknown";
+    #endregion
+    #region Control Variables
+    // how much liquid is in the bottle
+    protected float currentVolume = 0.0f;
+    // tracks whether the bottle was empty in the previous frame
+    protected bool wasEmpty = false;
+    // tracks whether the bottle was pouring the previous frame
+    protected bool wasPouring = false;
+    // the potion label, updated when new liquid is added or if the bottle is emptied
+    protected TextMeshPro potionLabelText;
+    // material on the liquid plane so we can update the color
+    protected Material liquidPlaneMaterial;
+    // particle system so we can update the color
+    protected ParticleSystem liquidParticleSystem;
+    #endregion
+    #region Bottle Control Methods
+    /// <summary>
+    /// Adds liquid to the bottle and sets the name of the potion
+    /// </summary>
+    public void FillBottle(Color liquidColor, string liquidName, float amount)
+    {
+        potionName = liquidName;
+        currentVolume = Mathf.Clamp(amount + currentVolume, 0, maxVolume);
+        if (potionLabelText != null)
+        {
+            potionLabelText.text = liquidName;
+        }
+        if(liquidParticleSystem != null)
+        {
+            ParticleSystem.MainModule mainModule = liquidParticleSystem.main;
+            mainModule.startColor = liquidColor;
+        }
+        if(liquidPlaneMaterial != null)
+        {
+            liquidPlaneMaterial.color = liquidColor;
+        }
+        wasEmpty = false;
+    }
+
+    /// <summary>
+    /// Checks if the object is pointing towards the -Z direction
+    /// </summary>
+    protected bool IsUpsideDown()
+    {
+        return Vector3.Dot(transform.up, Vector3.down) > 0;
+    }
+    #endregion
+
+    #region Unity Methods
+    public void Start()
+    {
+        // initialize settings so that user cannot override tipping behavior with the trigger on the controller
+        isUsable = false;
+        isGrabbable = true;
+        // set control variables to defaults
+        currentVolume = 0.0f;
+        wasEmpty = true;
+        wasPouring = false;
+        potionLabelText = GetComponentInChildren<TMPro.TextMeshPro>();
+        if (potionLabelText != null)
+        {
+            potionLabelText.text = "";
+        }
+        // since the label also has a mesh renderer, we need to make sure we are using the correct mesh
+        foreach(MeshRenderer potentialBottleMesh in GetComponentsInChildren<MeshRenderer>())
+        {
+            if(potentialBottleMesh.gameObject.GetComponent<TMPro.TextMeshPro>() == null)
+            {
+                liquidPlaneMaterial = potentialBottleMesh.materials[1];
+            }
+        }
+        liquidParticleSystem = GetComponentInChildren<ParticleSystem>();
+    }
+
+    // Must be marked as override because the base class has an update method
+    protected override void Update()
+    {
+        base.Update();
+        // if it is already empty, no need to fire new events
+        if (IsUpsideDown() && !wasEmpty)
+        {
+            if (!wasPouring)
+            {
+                //send the using event when started pouring
+                wasPouring = true;
+                base.OnInteractableObjectUsed(SetInteractableObjectEvent(gameObject));
+            }
+            currentVolume -= flowSpeed * Time.deltaTime;
+            if (currentVolume <= 0)
+            {
+                wasEmpty = true;
+                base.OnInteractableObjectUseFinish(SetInteractableObjectEvent(gameObject));
+                if (potionLabelText != null)
+                {
+                    potionLabelText.text = "";
+                }
+            }
+        }
+        else if (!wasEmpty)
+        {
+            if (wasPouring)
+            {
+                // stopped pouring; set to unuse
+                wasPouring = false;
+                base.OnInteractableObjectUnused(SetInteractableObjectEvent(gameObject));
+            }
+        }
+    }
+    #endregion
+}
+```
+
+While it initially looks intimidating, most of this code is actually simple. First, the `PotionBottleInteractableObject` class extends the `VRTK_InteractableObject` class, granting it all of the features provided by that class (i.e., grab-based interactions and built-in events), making it easy to interact with. Next, we have a few methods for controlling the color and contents of the bottle. Finally, in the update method we modify how much liquid is in the bottle and trigger events based on the quantity of the liquid and the angle of the bottle.
+
+Note the calls like `OnInteractableObjectUsed`—these send events through the normal `VRTK_InteractableObject` channels. This lets users code custom interactions for specific objects that we still want to interact normally with interaction areas and reactors. In this case, we are sending an Object Used event when the bottle is first flipped over, followed by an Object Use Finished event if the bottle is completely drained. We also call Object Unused if the bottle is flipped back upright. We will use the Object Used event later when scoring potions. 
+
+Now we can finish Potion Bottle prefab setup. Double click on the Potion Bottle prefab and:
+1. Attach the new script to the bottle and **check ** IsGrabbable.
+2. Add a box collider and scale appropriately
+3. Add a Rigidbody, with Use Gravity **checked**
+
+Next, we need to set up a Reactor with Unity Event Reactions to control the particle system:
+4. Create 3 Empty GameObject under the Potion Bottle and name them: Object Used, Object UnUsed, and Object Finished
+5. Add a UnityEventReaction to each of the 3 new objects
+6. On Object Used, add a Unity Event with the plus sign and select the particle system object as a target. Then, from the dropdown, choose Particle System > Play
+7. On Object UnUsed and Object Finished, similarly add an event targeting the particle system, but choose Particle System > Stop instead
+8. Add a Reactor to the root Potion Bottle object:
+    - Drag the PotionBottleInteractableObject component into the Event Sender field of the Reactor
+    - For InteractableObjectUsed, add the reaction on the Object Used game object
+    - For InteractableObjectUnUsed, add the reaction on the Object UnUsed game object
+    - For InteractableObjectUseFinished, add the reaction on the Object Finished game object
+
+At this point, the bottle is fully interactable but it starts out empty so we can’t really tell what it’s up to. Let’s add to the `CauldronManager` script so that when a bottle is placed in the Cauldron the bottle will be filled with whatever is inside the Cauldron.
+
+All we need to do is add the following code to the `OnObjectEntered` method in the `CauldronManager.cs` script:
+```C#
+PotionBottleInteractableObject potion = 
+            args.interactionObject.GetComponent<PotionBottleInteractableObject>();
+if(potion != null)
+{
+    potion.FillBottle(currentColor, "Default", 5.0f);
+}
+```
+
+Go ahead and try it out—put the potion bottle into the cauldron, and then pour it out.
+
+We are already getting some cool behavior by combining otherwise simple interactions—at a basic level, all we are doing is changing color values and turning particle systems on and off but we are managing to simulate some amount of liquid physics!
+
+## Recipes
+
+In this section, we are going to build a Recipe System that will prompt the player with a list of ingredients. If the user places the ingredients into the Cauldron in the correct order, it will produce a new potion that the player can then bottle and place in a Scoring Area which will trigger the next recipe to appear. If the player puts the ingredients in the Cauldron in the wrong order, they will need to start again.
+
+We will start by creating a data structure to hold a Recipe. A Recipe needs a list of ingredients, a name, and a final color (once the ingredients are all added, the potion with turn the final color no matter what the ingredients were, as if by magic). Create a script named `Recipe.cs` with the following code:
+
+```C#
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Data container for a single potion recipe
+/// Updated: May 2019
+/// </summary>
+// setting this as serializeable allows us to edit it in the Unity Editor
+[System.Serializable]
+public class Recipe
+{
+    public string name = "Unknown";
+    public List<string> ingredients = new List<string>();
+    public Color finalColor = Color.clear;
+}
+```
+
+We will then need an AlchemyGameManager to keep a list of Recipes. The AlchemyGameManager will tell the PotionGrader and the Cauldron what Recipe the player should be working on, and update text with an Ingredient list. As the player completes each Recipe, the AlchemyGameManager will supply the next one. If the player can complete all of the Recipes, they win!
+
+The AlchemyGameManager will be implemented as an Interaction Area so that we can easily tie Reactions to player progress. _**Note: this code will have compilation errors until we update the CauldronManager and create the PotionGrader.**_
+
+Create a script called `AlchemyGameManager.cs`:
+```C#
+using System.Collections.Generic;
+using CharlesRiverAnalytics.Virtuoso.InteractionAreas;
+using UnityEngine;
+using System;
+using TMPro;
+
+/// <summary>
+/// Decides which potion the player should be making and updates interaction areas accordingly
+/// Updated: May 2019
+/// </summary>
+public class AlchemyGameManager : InteractionArea
+{
+    #region Public Variables
+    public List<Recipe> recipeList = new List<Recipe>();
+    #endregion
+
+    #region Control Variables
+    // start at -1 so calling NextRecipe the first time will set the index to 0
+    protected int currentRecipeIndex = -1;
+    protected CauldronManager cauldronManager;
+    protected PotionGrader potionGrader;
+    protected TextMeshPro recipeDisplayAndScoreboardText;
+    #endregion
+
+    #region Alchemy Game Manager Logic
+    /// <summary>
+    /// Advances progress to the next recipe and signals with ObjectFinishedInteractionArea event if the recipes are all complete.
+    /// </summary>
+    protected void NextRecipe()
+    {
+        currentRecipeIndex++;
+        if(currentRecipeIndex >= recipeList.Count)
+        {
+            // player has completed all of the recipes, or there are none
+            base.OnObjectFinishedInteractionArea(SetInteractionAreaEvent(gameObject));
+            if (recipeDisplayAndScoreboardText != null)
+            {
+                recipeDisplayAndScoreboardText.text = "Congratulations! You win!";
+            }
+        }
+        else
+        {
+            if (cauldronManager != null)
+            {
+                cauldronManager.SetRecipe(recipeList[currentRecipeIndex]);
+            }
+            if (potionGrader != null)
+            {
+                potionGrader.SetRecipe(recipeList[currentRecipeIndex]);
+            }
+            if (recipeDisplayAndScoreboardText != null)
+            {
+                string ingredientListString = String.Join(", \n", recipeList[currentRecipeIndex].ingredients);
+                recipeDisplayAndScoreboardText.text = recipeList[currentRecipeIndex].name + ":\n" + ingredientListString;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Handles the callback from the PotionGrader
+    /// </summary>
+    protected void HandlePotionCompleted(object obj, EventArgs args)
+    {
+        // send out an event indicating progress
+        base.OnObjectUsedInteractionArea(SetInteractionAreaEvent(gameObject));
+        NextRecipe();
+    }
+    #endregion
+
+    #region Unity Methods
+    private void Start()
+    {
+        potionGrader = FindObjectOfType<PotionGrader>();
+        cauldronManager = FindObjectOfType<CauldronManager>();
+        recipeDisplayAndScoreboardText = GetComponentInChildren<TextMeshPro>();
+        if (potionGrader != null)
+        {
+            potionGrader.ObjectFinishedInteractionArea += HandlePotionCompleted;
+        }
+        // update everything
+        NextRecipe();
+    }
+    #endregion
+}
+```
+
+Next, let’s write the script for the PotionGrader. The PotionGrader will be an Interaction Area and have a variable to track the current Recipe. When a Potion enters the PotionGrader, it will emit a Finished event if the Potion name matches the desired Recipe, or an Interrupted event if the Recipe is incorrect.
+
+Create a script called `PotionGrader.cs`:
+```C#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using CharlesRiverAnalytics.Virtuoso.InteractionAreas;
+
+/// <summary>
+/// Fires a Finished event if a Potion with a name matching the desired Recipe, 
+/// and an Interrupted event if a Potion with the wrong name is entered.
+/// Updated: May 2019
+/// </summary>
+public class PotionGrader : InteractionArea
+{
+    #region Control Variables
+    protected Recipe currentRecipe;
+    #endregion
+
+    #region Potion Grader Logic
+    /// <summary>
+    /// Updates the current recipe
+    /// </summary>
+    public void SetRecipe(Recipe newRecipe)
+    {
+        currentRecipe = newRecipe;
+    }
+
+    /// <summary>
+    /// Uses the base ObjectEntered behavior from Interaction Area and additionally
+    /// checks to see if a potion matching the recipe has been added to the area
+    /// </summary>
+    public override void OnObjectEnteredInteractionArea(InteractionAreaEventArgs interactionArgs)
+    {
+        base.OnObjectEnteredInteractionArea(interactionArgs);
+        PotionBottleInteractableObject potion 
+            = interactionArgs.interactionObject.GetComponent<PotionBottleInteractableObject>();
+        if(potion != null)
+        {
+            // check if it is the correct potion
+            if(potion.potionName == currentRecipe.name)
+            {
+                base.OnObjectFinishedInteractionArea(interactionArgs);
+            }
+            else
+            {
+                base.OnObjectInterruptInteractionArea(interactionArgs);
+            }
+        }
+    }
+    #endregion
+}
+```
+
+Before we can update the CauldronManager to handle a recipe, we first need to make a custom Interaction Area to handle an Ingredients list. We will call this a RecipeInteractionArea; it will take a Recipe and fire events based on what Ingredients the player adds. If they add the correct Ingredient, it will emit the Object Used event and start looking for the next Ingredient. If the user adds the wrong Ingredient, it will emit the Interrupted event and restart with the first Ingredient. If the user adds all of the Ingredients successfully, it will emit the Finished event. 
+
+The CauldronManager will then use the RecipeInteractionArea to monitor player progress on a potion; once it receives the Finished event, it will rename and recolor the contents to match the current recipe, allowing the player to bottle it normally.
+
+Create a new script called `RecipeInteractionArea.cs`:
+```C#
+using CharlesRiverAnalytics.Virtuoso.InteractionAreas;
+
+/// <summary>
+/// When it has a Recipe, this interaction area will emit events based on
+/// what ingredients are added to it.
+/// Updated: May 2019
+/// </summary>
+public class RecipeInteractionArea : InteractionArea
+{
+    #region Control Variables
+    // indicates what recipe the interaction area is currently checking for
+    protected Recipe currentRecipe;
+    // indicates which ingredient in the list the interaction area is expecting
+    protected int ingredientIndex = 0;
+    #endregion
+
+    #region Recipe Logic
+    /// <summary>
+    /// Updates the recipe and resets the ingredient number
+    /// </summary>
+    public void SetRecipe(Recipe newRecipe)
+    {
+        currentRecipe = newRecipe;
+        ingredientIndex = 0;
+    }
+    /// <summary>
+    /// Monitors incoming objects and updates recipe progress accordingly
+    /// </summary>
+    /// <param name="interactionArgs"></param>
+    public override void OnObjectEnteredInteractionArea(InteractionAreaEventArgs interactionArgs)
+    {
+        base.OnObjectEnteredInteractionArea(interactionArgs);
+        if(currentRecipe != null)
+        {
+            Ingredient ingredientAdded = interactionArgs.interactionObject.GetComponent<Ingredient>();
+            if(ingredientAdded != null)
+            {
+                if(ingredientIndex >= currentRecipe.ingredients.Count)
+                {
+                    // already has enough ingredients
+                    base.OnObjectInterruptInteractionArea(interactionArgs);
+                    ingredientIndex = 0;
+                }
+                else if(currentRecipe.ingredients[ingredientIndex] == ingredientAdded.ingredientName)
+                {
+                    // correct ingredient added
+                    base.OnObjectUsedInteractionArea(interactionArgs);
+                    ingredientIndex++;
+                    if(ingredientIndex == currentRecipe.ingredients.Count)
+                    {
+                        base.OnObjectFinishedInteractionArea(interactionArgs);
+                    }
+                }
+                else
+                {
+                    // incorrect ingredient added
+                    base.OnObjectInterruptInteractionArea(interactionArgs);
+                    ingredientIndex = 0;
+                }
+            }
+        }
+    }
+    #endregion
+}
+```
+
+Next, we can update the CauldronManager to use the new RecipeInteractionArea and deal with Recipes appropriately (by updating the potion name and color when successful):
+
+```C#
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using CharlesRiverAnalytics.Virtuoso.InteractionAreas;
+/// <summary>
+/// Controls color and name of potion in Cauldron based on interaction area events
+/// Fills potion bottles based on interaction area events
+/// Updated: May 2019
+/// </summary>
+[RequireComponent(typeof(RecipeInteractionArea), typeof(BoxCollider))]
+public class CauldronManager : MonoBehaviour
+{
+    #region Public Variables
+    [Tooltip("The default color for the liquid in the Cauldron. By default, this is a translucent blue.")]
+    public Color startingColor = new Color(0, 0, 1, 0.5f);
+    #endregion
+
+    #region Control Variables
+    // The interaction area on this object that interacts with ingredients
+    protected RecipeInteractionArea cauldronInteractionArea;
+    // the material on the objectMesh that maps to the surface of the liquid in the cauldron
+    protected Material liquidSurfaceMaterial;
+    // the current color of the liquid in the cauldron
+    protected Color currentColor;
+    // the cauldron's model
+    protected MeshRenderer objectMesh;
+    // current recipe we are making
+    protected Recipe currentRecipe;
+    // name of the current contents
+    protected string currentPotionName = "Unknown";
+    #endregion
+
+    #region Recipe Management
+    public void SetRecipe(Recipe newRecipe)
+    {
+        currentRecipe = newRecipe;
+        cauldronInteractionArea.SetRecipe(newRecipe);
+    }
+    #endregion
+
+    #region Color Management
+    /// <summary>
+    /// Handles the Object Entered event sent by the interaction area
+    /// </summary>
+    public void OnObjectEntered(object o, InteractionAreaEventArgs args)
+    {
+        Ingredient ingredient = args.interactionObject.GetComponent<Ingredient>();
+        if (ingredient != null)
+        {
+            AdjustColor(ingredient.ingredientColor);
+        }
+        PotionBottleInteractableObject potion = 
+            args.interactionObject.GetComponent<PotionBottleInteractableObject>();
+        if(potion != null)
+        {
+            potion.FillBottle(currentColor, currentPotionName, 5.0f);
+        }
+    }
+
+    /// <summary>
+    /// Renames the potion if an incorrect ingredient was added
+    /// </summary>
+    public void OnPotionInterrupted(object o, InteractionAreaEventArgs interactionArgs)
+    {
+        currentPotionName = "Unknown";
+    }
+
+    /// <summary>
+    /// Renames and recolors the potion when it is successfully completed
+    /// </summary>
+    public void OnPotionCompleted(object o, InteractionAreaEventArgs interactionArgs)
+    {
+        Color adjustFinalColor = currentRecipe.finalColor;
+        adjustFinalColor.a = currentColor.a;
+        currentColor = adjustFinalColor;
+        liquidSurfaceMaterial.color = currentColor;
+        currentPotionName = currentRecipe.name;
+    }
+
+    /// <summary>
+    /// Changes the color of the potion by interpolating between the current
+    /// and new color using the HSV colorspace for smoother blending.
+    /// </summary>
+    public void AdjustColor(Color color)
+    {
+        float ingredientH, ingredientS, ingredientV;
+        float currentH, currentS, currentV;
+        Color.RGBToHSV(color, out ingredientH, out ingredientS, out ingredientV);
+        Color.RGBToHSV(currentColor, out currentH, out currentS, out currentV);
+        Color newColor = MixHSV(currentH, currentS, currentV, ingredientH, ingredientS, ingredientV);
+        // preserve transparency, since the interpolation function doesn't include alpha
+        newColor.a = currentColor.a;
+        currentColor = newColor;
+        liquidSurfaceMaterial.color = newColor;
+    }
+
+    /// <summary>
+    /// Interpolates between two HSV values and returns an RGB color
+    /// </summary>
+    protected Color MixHSV(float h1, float s1, float v1, float h2, float s2, float v2)
+    {
+        float hueDistance = h1 - h2;
+        float mixedHue = 0.0f;
+        if (h1 > h2)
+        {
+            float hTemp = h2;
+            h2 = h1;
+            h1 = hTemp;
+            hueDistance = -1 * hueDistance;
+        }
+        if (hueDistance > 0.5)
+        {
+            h1 += 1;
+            mixedHue = (h1 + 0.5f * (h2 - h1)) % 1;
+        }
+        else
+        {
+            mixedHue = (h1 + 0.5f * (h2 - h1));
+        }
+        return Color.HSVToRGB(mixedHue, (v1 + v2) / 2.0f, (s1 + s2) / 2.0f);
+    }
+    #endregion
+
+    #region Unity Methods
+    public void OnEnable()
+    {
+        // find the components needed for this script
+        cauldronInteractionArea = GetComponent<RecipeInteractionArea>();
+        objectMesh = GetComponentInChildren<MeshRenderer>();
+        // grabs the liquid surface material; this is specific to the model in the Tutorial Assets
+        liquidSurfaceMaterial = objectMesh.materials[1];
+        liquidSurfaceMaterial.color = startingColor;
+        currentColor = startingColor;
+        // subscribe to the interaction area events
+        cauldronInteractionArea.ObjectEnteredInteractionArea += OnObjectEntered;
+        cauldronInteractionArea.ObjectInterruptInteractionArea += OnPotionInterrupted;
+        cauldronInteractionArea.ObjectFinishedInteractionArea += OnPotionCompleted;
+    }
+
+    public void OnDisable()
+    {
+        cauldronInteractionArea.ObjectEnteredInteractionArea -= OnObjectEntered;
+        cauldronInteractionArea.ObjectInterruptInteractionArea -= OnPotionInterrupted;
+        cauldronInteractionArea.ObjectFinishedInteractionArea -= OnPotionCompleted;
+    }
+    #endregion
+}
+```
+
+We are finally ready to set up game objects with the new scripts. Let us start by updating the Cauldron game object:
+1. Remove the InteractionArea on the Cauldron
+2. Add a RecipeInteractionArea to the Cauldron
+
+Next, create the Alchemy Game Manager:
+1. Create an Empty Game Object and name it Alchemy Game Manager
+2. Add the Alchemy Game Manager component to the new object
+3. Create a new Text Mesh Pro object as a child of the Alchemy Game Manager object to act as a scoreboard
+    - Make sure the text is placed a good distance from the player so that it is readable (i.e., against the far wall of the Cave)
+4. Create a few recipes. Here are some samples if you are stuck (you may need to create or rename ingredients to match):
+    - Healing Potion; Red; Red Onion, Red Horn
+    - Mana Potion; Blue; Purple Onion, Green Horn, Yellow Onion
+    - Elixir of Life; Gold; Shallot (Purple Onion); Garlic (Yellow Horn); Garlic; Garlic
+
+Next, set up the Potion Grader:
+1. Create an empty object and name it ‘Potion Grader’
+2. Add the PotionGrader component
+3. Add a Box Collider and scale it to 0.2 in each direction
+4. Add a Cube object as a child of the Potion Grader to create a pedestal for players to put the potion on:
+    - Scale the cube to 0.2, 0.05, and 0.2 in X, Y, Z respectively
+    - Move the Cube to the base of the Potion Grader Box Collider
+Now, time to test out the grading system. Verify that you have enough ingredients of the correct types, and then attempt to follow the instructions on the Alchemy Game Manager billboard.
+
+Let us add a finish touch to the Potion Grader. We need live feedback so we can tell whether or not we have made the correct potion without looking at the scoreboard to see if the current recipe has changed.
+1. Add a Color Change Reaction to the Cube under the Potion Grader
+    - Set the Start color to bright green
+    - Set the End color to a dimmer red
+2. Add a Reactor to the Potion Grader
+    - Drag the Potion Grader component into the Event Sender field of the Reactor
+    - Set the ObjectFinishedInteractionArea to call the StartReaction on the Color Change Reaction
+    - Set the ObjectInterruptedInteractionArea and ObjectExitedInteractionArea to call the StopReaction on the Color Change Reaction
+
+Now, if you put the correct potion in the Potion Grader, the pedestal will turn green. If you put the wrong potion in or remove a potion, the pedestal will turn red.
+
+_**Congratulations!**_ At this point, you have created a potion mini-game using VSDK! We hope you have leaned a ton about how to use Interaction Areas and Interactable Objects in this chapter, and also had some fun!
 
 
