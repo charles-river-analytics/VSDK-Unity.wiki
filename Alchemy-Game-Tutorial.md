@@ -1,1 +1,1 @@
-We've temporarily taken the wiki down to sort out a few issues. We apologize for the inconvenience and hope to have everything resolved soon.
+We've temporarily taken the wiki down while we finalize our materials. We apologize for the inconvenience and hope to have our documentation back up soon.
