@@ -450,6 +450,7 @@ First, let us set up the prefab for the Potion Bottle:
 2. Find the Bottle prefab in the Tutorial Assets/Prefabs/Alchemy folder and drag it into the hierarchy as child of the Potion Bottle
 
 Next, we will build a particle effect using Unity’s particle system to represent a liquid flow:
+
 3. Rotate the Potion Bottle object by 180 degrees on either the X or Z axis to flip it over (this way we can tell what it will look like later)
 4. Right click on the root of the Potion Bottle and select Add Effect > Particle System
 5. Under the Shape tab of the particle system editor, change the cone arc to 5 and radius to 0.1 to reduce the particle spread
