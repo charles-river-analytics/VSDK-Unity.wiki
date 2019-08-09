@@ -297,7 +297,7 @@ This is the beginnings of your ingredient toolbench!
 
 Next, we are going to create a script that acts as a custom reactor and controls the color of the eventual potion we are creating that will be located in a cauldron. The driving logic is simple; any time an interactable object enters the interaction area, if it is an ingredient then the object will interpolate between the current color of the liquid and the color of the Ingredient and assign the new value to the Cauldron’s mesh. 
 
-_We will be interpolating over the HSV color space rather than over RGB as RGB interpolation can look very unnatural—we recommend reading [Alan Zucconi’s article on color interpolation](https://www.alanzucconi.com/2016/01/06/colour-interpolation/) if you are interested in learning more. _
+_We will be interpolating over the HSV color space rather than over RGB as RGB interpolation can look very unnatural—we recommend reading [Alan Zucconi’s article on color interpolation](https://www.alanzucconi.com/2016/01/06/colour-interpolation/) if you are interested in learning more._
 
 
 Create a new script called `CauldronManager.cs`. Below is the complete code listing for the Potion Manager class. We will discuss what’s happening below.
@@ -467,7 +467,8 @@ Your finished particle effect should look like this:
 [[/images/alchemy/potion_bottle_particle_effect.png|Potion particles]]
  
 Just a few more steps to finish setup for the particle system and potion bottle:
-13. **Uncheck ** the box labeled ‘play on awake’ so we can control through scripts when the particle system starts and stops
+
+13. **Uncheck** the box labeled ‘play on awake’ so we can control through scripts when the particle system starts and stops
 14. Reset the orientation of the Potion Bottle so it is upright again
 15. Add a Text Mesh Pro Text object as a child of the bottle to act as a label for the contents (you can use the same settings as on the ingredients)
 16. Drag the bottle into the Asset window to create a new prefab
@@ -627,6 +628,7 @@ Now we can finish Potion Bottle prefab setup. Double click on the Potion Bottle 
 3. Add a Rigidbody, with Use Gravity **checked**
 
 Next, we need to set up a Reactor with Unity Event Reactions to control the particle system:
+
 4. Create 3 Empty GameObject under the Potion Bottle and name them: Object Used, Object UnUsed, and Object Finished
 5. Add a UnityEventReaction to each of the 3 new objects
 6. On Object Used, add a Unity Event with the plus sign and select the particle system object as a target. Then, from the dropdown, choose Particle System > Play
@@ -679,7 +681,8 @@ public class Recipe
 
 We will then need an AlchemyGameManager to keep a list of Recipes. The AlchemyGameManager will tell the PotionGrader and the Cauldron what Recipe the player should be working on, and update text with an Ingredient list. As the player completes each Recipe, the AlchemyGameManager will supply the next one. If the player can complete all of the Recipes, they win!
 
-The AlchemyGameManager will be implemented as an Interaction Area so that we can easily tie Reactions to player progress. _**Note: this code will have compilation errors until we update the CauldronManager and create the PotionGrader.**_
+The AlchemyGameManager will be implemented as an Interaction Area so that we can easily tie Reactions to player progress.
+ _**Note: this code will have compilation errors until we update the CauldronManager and create the PotionGrader.**_
 
 Create a script called `AlchemyGameManager.cs`:
 ```C#
