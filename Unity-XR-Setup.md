@@ -18,11 +18,13 @@ If you want to use the UnityXR SDK with older versions of Unity, it is possible,
 5. Create an empty game object under the VRTK_SDKManager prefab and name it 'Unity XR':
     * Add a VRTK_SDKSetup script to the Unity XR object
     * On the VRTK_SDKSetup, choose the appropriate system from the quick select drop down (i.e., any of the systems starting with Unity that use the correct platform and VR system)
+    * Select Simulator and No Hands for the Tracker and Hand SDK options
     * Drag the UnityBase_CameraRig object into the scene as a child of the Unity XR object
-6. On the VRTK_SDKManager object, **uncheck** 'Auto Manage VR Settings'
-7. Go to the Player Settings menu, check 'VR Supported' option under the XR Settings heading.
-8. Click the + sign and add the appropriate XR platform for your project (it should match the platform on the Unity XR SDK Setup object)
-9. Expand the VRTK_Scripts object and drag the LeftControllerScriptAlias and RightControllerScriptAlias into the corresponding script alias fields on the VRTK_SDKManager object
+6. On the VRTK_SDKManager, click the 'Auto Populate' button to add Unity XR to the list of available SDKs
+7. On the VRTK_SDKManager object, **uncheck** 'Auto Manage VR Settings'
+8. Go to the Player Settings menu, check 'VR Supported' option under the XR Settings heading.
+9. Click the + sign and add the appropriate XR platform for your project (it should match the platform on the Unity XR SDK Setup object)
+10. Expand the VRTK_Scripts object and drag the LeftControllerScriptAlias and RightControllerScriptAlias into the corresponding script alias fields on the VRTK_SDKManager object
 
 Be sure to test your Unity XR setup in play mode.
 
