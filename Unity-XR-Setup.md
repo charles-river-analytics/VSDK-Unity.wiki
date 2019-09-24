@@ -23,8 +23,9 @@ If you want to use the UnityXR SDK with older versions of Unity, it is possible,
 6. On the VRTK_SDKManager, click the 'Auto Populate' button to add Unity XR to the list of available SDKs
 7. On the VRTK_SDKManager object, **uncheck** 'Auto Manage VR Settings'
 8. Go to the Player Settings menu, check 'VR Supported' option under the XR Settings heading.
-9. Click the + sign and add the appropriate XR platform for your project (it should match the platform on the Unity XR SDK Setup object)
+9. Click the + sign and **add** the appropriate XR platform for your project (it should match the platform on the Unity XR SDK Setup object), and **remove** the 'None' option from the list
 10. Expand the VRTK_Scripts object and drag the LeftControllerScriptAlias and RightControllerScriptAlias into the corresponding script alias fields on the VRTK_SDKManager object
+11. Add a visual representation for the controller models (for testing purposes, you can create two spheres, scale them to 0.1 in each axis, remove the collider component from each, and place one a child of the LeftControllerScriptAlias and the other as a child of the RightControllerScriptAlias)
 
 Be sure to test your Unity XR setup in play mode.
 
