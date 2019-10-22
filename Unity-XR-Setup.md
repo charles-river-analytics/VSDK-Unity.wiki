@@ -1,5 +1,4 @@
 # Unity XR Setup
-_Note: UnityXR Support is currently on an experimental branch, but we expect it to be merged soon. In the meantime, this wiki page could change to reflect updates to the design._
 
 Unity XR support enables developers to build for VSDK without importing the large support libraries provided by Oculus, SteamVR, and others. This streamlines setup and makes cross-platform development much easier. 
 
