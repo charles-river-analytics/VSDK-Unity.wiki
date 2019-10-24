@@ -26,14 +26,21 @@ represent spaces where the user can trigger events by manipulating objects in sp
 
 We have two _Interactable Objects_ we need to create for this scene: (1) the CO2 Filter; and (2) the Welder. 
 We’ll come back to the Welder in a later section as it is a little more advanced. 
+
 Let’s start with the filter: 
+
 1. Find the model of the CO2 Filter in the “Tutorials/Prefabs/Space Station” folder and drag it into the scene view. Reset the position to 0, 0, 0. 
+
 [[/images/space_station/reset_transform.png|A transform set to 0,0,0]]
  
 To make the CO2 Scrubber interactive, we need to add two things: a collider, and a script that tells VSDK that this is an _Interactable Object_. 
+
 2. Since the filter is roughly box shaped, add a Box Collider by pressing ‘Add Component’ in the inspector tab and typing in ‘Box Collider’. 
+
     - Then, press ‘Edit Collider’ on the Box Collider inspector and drag the edges of the box until the roughly align with the edges of the filter model (see below). 
+
     - If you are having trouble seeing the edges of the Box Collider, open the Physics Debug menu > Analysis > Physics Debugger and check the ‘Collision Geometry’ box that appears in the scene view
+
 [[/images/space_station/co2_filter_collider.png|Example CO2 Filter Box Collider]]
 
 3. Add a RigidBody component to the CO2 Filter in the same way as the box collider, by using the “Add Component” menu. This should be added on the same object, directly; uncheck ‘Use Gravity’ (we are in space, after all) and check ‘Is Kinematic’.
