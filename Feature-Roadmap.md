@@ -12,9 +12,9 @@ As most of our internal dev team is heavily booked through December, we’re kee
 
 **Text Tutorials:** Some of our best systems don’t have their own tutorials. Before the end of 2019, we plan on writing tutorials for the Hand SDK and the Haptics SDK to help developers get a handle on these powerful features.
 
-**New Secondary Grab Attach Mechanics:** While working on a few tech demos, we made some improvements to Secondary Grab Attach Mechanics that we intend to roll into the main branch. 
+**New Secondary Grab Attach Mechanics:** While working on a few tech demos, we made some improvements to Secondary Grab Attach Mechanics that we intend to roll into the main branch. **Completed**
 
-**SteamVR Housekeeping:** We currently support a wide number of SteamVR versions, but our maintenance of this code is complicated because we are very granular about support. By the end of the year, we are planning on streamlining our support for both legacy Steam VR version 1.2.3 and Steam VR v2.2+. This has proved to be an issue with developer adoption of VSDK, so we'd like to fix it ASAP.
+**SteamVR Housekeeping:** We currently support a wide number of SteamVR versions, but our maintenance of this code is complicated because we are very granular about support. By the end of the year, we are planning on streamlining our support for both legacy Steam VR version 1.2.3 and Steam VR v2.2+. This has proved to be an issue with developer adoption of VSDK, so we'd like to fix it ASAP. **Completed**
 
 **Basic Prop Placement Tools:** We have been developing a few tools to help developers design experiences and in particular to place objects. These tools are currently very basic, but we intend to release them soon for more feedback.
 
