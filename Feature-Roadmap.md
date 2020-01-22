@@ -16,7 +16,9 @@ As most of our internal dev team is heavily booked through December, we’re kee
 
 **SteamVR Housekeeping:** We currently support a wide number of SteamVR versions, but our maintenance of this code is complicated because we are very granular about support. By the end of the year, we are planning on streamlining our support for both legacy Steam VR version 1.2.3 and Steam VR v2.2+. This has proved to be an issue with developer adoption of VSDK, so we'd like to fix it ASAP. **Completed**
 
-**Basic Prop Placement Tools:** We have been developing a few tools to help developers design experiences and in particular to place objects. These tools are currently very basic, but we intend to release them soon for more feedback.
+**Basic Prop Placement Tools:** We have been developing a few tools to help developers design experiences and in particular to place objects. These tools are currently very basic, but we intend to release them soon for more feedback. **Completed**
+
+**The 2019 features have been released in [VSDK Version 1.0.2](https://github.com/charles-river-analytics/VSDK/releases/tag/v1.0.2)**
 
 ## 2020
 
