@@ -34,7 +34,7 @@ _SteamVR and Oculus each have some additional steps to complete setup._
 
 ## SteamVR 2.0 or Higher
 If you are using SteamVR 2.0 or higher (the default version on the Unity asset store), you will need to complete a few additional steps due to changes in SteamVR’s input system. Note that during setup, you may see errors
-1. Copy all of the files in Assets/VIRTUOSO/Config to the root folder of your project (i.e., the folder containing the Assets folder)
+1. Copy all of the files in Assets/VIRTUOSO/Config to the StreamingAssets/SteamVR folder (you may need to create this folder if it doesn't exist already).
 2. In the Unity editor, go to the Window > SteamVR Input menu. If the json files were placed correctly, the window should contain an input set called ‘naturalistic’ (see below). If so, click **'save and generate'** to finish the SteamVR setup.
 
 [[/images/setup/setup_action_set.png|SteamVR Action Sets]]
