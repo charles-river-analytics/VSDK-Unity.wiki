@@ -6,6 +6,8 @@ With the end of 2019 approaching, we’ve finally found time to lay out our deve
 
 ## 2019
 
+**The 2019 features have been released in [VSDK Version 1.0.2](https://github.com/charles-river-analytics/VSDK/releases/tag/v1.0.2)**
+
 As most of our internal dev team is heavily booked through December, we’re keeping our changes in what’s left of 2019 focused on developing quality of life improvements and rolling in changes from projects actively using VSDK.
  
 **Tutorial Video Series:** We’re in the process of filming and editing a video tutorial series (with videos rolling out over the coming weeks) to help VSDK reach more developers on more platforms. The first set of tutorials will mirror the written tutorials, but if these are successful we are likely to continue with more original tutorial content.
