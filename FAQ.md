@@ -1,10 +1,10 @@
 **Q: What makes VSDK different than VRTK v3.3?**
 
-**A**: VSDK began life as a fork of VRTK version 3.3, but has grown in different directions due to differing priorities. Our initial goals were informed by our own need to support a variety of devices for immersive training simulations and first-person experiences, and later morphed to make our development on top of VRTK easier. Here are the changes we’ve made in more detail:
+**A**: VSDK Unity began life as a fork of VRTK version 3.3, but has grown in different directions due to differing priorities. Our initial goals were informed by our own need to support a variety of devices for immersive training simulations and first-person experiences, and later morphed to make our development on top of VRTK easier. Here are the changes we’ve made in more detail:
 
 - **Support for additional device types and devices**: The VSDK development team has access to a VR lab with many of the most advanced HMDs and peripherals. Some of these devices lack widespread developer support either because their user base is too small, too niche, or still in development, but we still needed to be able to evaluate and use these devices and so we added support for them.
 
-    - **Hand SDK**: Our Hand SDK allows developers to make use of hand tracking devices, whether they are gloves (e.g. ManusVR), optical (e.g. Ultraleap), or even controllers (Knuckles hand SDK support coming soon!). Our system generalizes hand input to behave similarly to controllers and provides hooks for our gesture system.
+    - **Hand SDK**: Our Hand SDK allows developers to make use of hand-tracking devices, whether they are gloves (e.g. ManusVR), optical (e.g. Ultraleap), or even controllers (Knuckles hand SDK support coming soon!). Our system generalizes hand input to behave similarly to controllers and provides hooks for our gesture system.
 
     - **Haptics SDK**: Haptic feedback is a great way to immerse players into virtual environments when used well. However, many different devices have haptics installed, from controllers to full-body haptic suits, and we needed a convenient way to build haptic effects once and reuse them across devices, so we made one! Our SDK maps effects to Body Coordinates which individual device SDKs map to actuators or groups of actuators. This includes supports for both UX haptic feedback and location/physics driven haptics.
 
