@@ -1,8 +1,8 @@
-# VSDK Setup
+# VSDK Unity Setup
 For these tutorials, you will need **Unity 2018.3** or newer and either SteamVR or Oculus installed. Most major PC HMDs will work with one of these VR systems, but refer to the wiki for a complete list of supported devices.
 
 We will now cover the steps needed to setup a basic scene with VSDK.
-1. First, create a new Unity project
+1. First, create a new Unity project.
 2. Next, import the appropriate VR SDK for your VR system:
     - If using SteamVR, import the SteamVR plugin from the Unity asset store: https://assetstore.unity.com/packages/tools/integration/steamvr-plugin-32647
     - If using an Oculus Rift, import the Oculus Integration plugin from the Unity asset store: https://assetstore.unity.com/packages/tools/integration/steamvr-plugin-32647
