@@ -1,6 +1,6 @@
 # Oculus Quest Setup Instructions
 
-VSDK fully supports Oculus Quest. However, setup can be more difficult than PC VR setups, so Quest development is not recommended for new users as it may require some situation-specific tweaking. This guide also skims over the normal setup procedures.
+VSDK Unity fully supports Oculus Quest. However, setup can be more difficult than PC VR setups, so Quest development is not recommended for new users as it may require some situation-specific tweaking. This guide also skims over the normal setup procedures.
 
 1. Follow the official Oculus setup instructions to ensure you have installed the correct Android development libraries and tools: https://developer.oculus.com/documentation/quest/latest/concepts/book-unity-gsg/
 2. Follow the standard instructions for setting up VSDK for [Oculus](Prerequisites-and-First-Time-Setup)
