@@ -1,7 +1,6 @@
-![VSDK Logo](https://github.com/charles-river-analytics/VSDK/blob/master/VIRTUOSO_Logo_Banner.png)
-# Welcome to the VSDK wiki!
+# Welcome to the wiki for VSDK Unity!
 
-The VIRTUOSO SDK (VSDK) is a Unity-based XR software development kit that enables developers to quickly build XR experiences through systems for naturalistic user interactions and support across a wide variety of XR devices and peripherals. VSDK is completely free and open-source under the MIT License and is based on VRTK (http://vrtk.io).
+The VIRTUOSO SDK (VSDK) is an XR software development kit that enables developers to quickly build XR experiences through systems for naturalistic user interactions and support across a wide variety of XR devices and peripherals. VSDK is completely free and open-source under the MIT License and is based on VRTK (http://vrtk.io).
 
 ## About
 
@@ -17,9 +16,9 @@ Here are some of the features that make VSDK an excellent choices for building y
 
 VSDK includes several project-oriented tutorials to help you get started.
 
-[Project Setup](Prerequisites-and-First-Time-Setup): Covers how to set up a project and Unity scenes for VSDK.
+[Project Setup](Prerequisites-and-First-Time-Setup): Covers how to set up a project and scenes for VSDK Unity.
 
-[Chapter 1: Space Station Simulator](Space-Station-Tutorial): Learn the basics of how to use Interactable Objects, Interaction Areas, and more while repairing a space station.
+[Chapter 1: Space Station Simulator](Space-Station-Tutorial): Learn the basics of how to use Interactable Objects, Interaction Areas, and more, while repairing a space station.
 
 - [Bonus Section: Hand Interactions](Hand-Interaction-Tutorial): Upgrade the Space Station Simulator by enabling players to grab and manipulate objects using their hands via Leap Motion.
 
