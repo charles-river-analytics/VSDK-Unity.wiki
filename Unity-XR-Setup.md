@@ -4,7 +4,7 @@ Unity XR support enables developers to build for VSDK without importing the larg
 
 ## Prerequisites
 
-VSDK only officially supports the UnityXR SDK for Unity versions 2019.1 or greater. The reasoning behind this decision is that prior to 2019.1, Unity handled XR inputs as shoehorned additions to the standard input system, which was not optimal for multiple reasons. Post-2019, XR input is handled much more gracefully and we felt more comfortable supporting the new approach long term.
+VSDK Unity only officially supports the UnityXR SDK for Unity versions 2019.1 or greater. Prior to v2019.1, Unity handled XR inputs as shoehorned additions to the standard input system, which was not optimal for multiple reasons. Post-2019, XR input is handled more gracefully and we felt more comfortable supporting the new approach long term.
 
 If you want to use the UnityXR SDK with older versions of Unity, it is possible, but you are on your own for resolving issues (although if you want to contribute solutions to the repo, the community would appreciate it).
 
