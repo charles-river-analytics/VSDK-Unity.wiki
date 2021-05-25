@@ -14,7 +14,7 @@ Here are some of the features that make VSDK an excellent choices for building y
 
 ## Getting Started
 
-VSDK includes several project-oriented tutorials to help you get started.
+The wiki for VSDK Unity includes several project-oriented tutorials to help you get started.
 
 [Project Setup](Prerequisites-and-First-Time-Setup): Covers how to set up a project and scenes for VSDK Unity.
 
