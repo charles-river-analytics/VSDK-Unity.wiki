@@ -1,4 +1,5 @@
 # Chapter 2: VSDK for Production
+> <sub><sup>This tutorial is for VSDK Unity. For VSDK Unreal documentation, see the [VSDK Unreal wiki](https://github.com/charles-river-analytics/VSDK-Unreal/wiki).</sup></sub>
 
 In this tutorial, we will dive deeper into VSDK, focusing more on how we can leverage VSDK’s framework with custom code in order to maximize flexibility. This section will introduce coding concepts including custom reactions, custom interaction areas, and custom reactors. 
 
