@@ -1,4 +1,5 @@
 # Gestures and Hand-based Interactions
+> <sub><sup>These instructions are for VSDK Unity. For VSDK Unreal documentation, see the [VSDK Unreal wiki](https://github.com/charles-river-analytics/VSDK-Unreal/wiki).</sup></sub>
 
 This section assumes you have finished [Chapter 1](Space-Station-Tutorial).
 
