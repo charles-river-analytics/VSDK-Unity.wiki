@@ -1,4 +1,6 @@
 # VSDK Unity Setup
+> <sub><sup>These instructions are for VSDK Unity. For VSDK Unreal documentation, see the [VSDK Unreal wiki](https://github.com/charles-river-analytics/VSDK-Unreal/wiki).</sup></sub>
+
 For these tutorials, you will need **Unity 2018.3** or newer and either SteamVR or Oculus installed. Most major PC HMDs will work with one of these VR systems, but refer to the wiki for a complete list of supported devices.
 
 We will now cover the steps needed to setup a basic scene with VSDK.
