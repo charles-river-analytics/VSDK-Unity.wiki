@@ -1,4 +1,5 @@
 # Welcome to the wiki for VSDK Unity!
+> <sub><sup>This is the documentation for VSDK Unity. For VSDK Unreal documentation, see the [VSDK Unreal wiki](https://github.com/charles-river-analytics/VSDK-Unreal/wiki).</sup></sub>
 
 The VIRTUOSO SDK (VSDK) is an XR software development kit that enables developers to quickly build XR experiences through systems for naturalistic user interactions and support across a wide variety of XR devices and peripherals. VSDK is completely free and open-source under the MIT License and is based on VRTK (http://vrtk.io).
 
