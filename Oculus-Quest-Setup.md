@@ -1,4 +1,5 @@
 # Oculus Quest Setup Instructions
+> <sub><sup>These instructions are for VSDK Unity. For VSDK Unreal documentation, see the [VSDK Unreal wiki](https://github.com/charles-river-analytics/VSDK-Unreal/wiki).</sup></sub>
 
 VSDK Unity fully supports Oculus Quest. However, setup can be more difficult than PC VR setups, so Quest development is not recommended for new users as it may require some situation-specific tweaking. This guide also skims over the normal setup procedures.
 
